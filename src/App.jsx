@@ -5,6 +5,7 @@ import AboutPage from './pages/AboutPage.jsx';
 import GalleryPage from './pages/GalleryPage.jsx';
 import OurTeamPage from './pages/OurTeamPage.jsx';
 import EventsPage from './pages/EventsPage.jsx';
+import ContactPage from './pages/ContactPage.jsx';
 import PlaceholderPage from './pages/PlaceholderPage.jsx';
 
 export default function App() {
@@ -20,7 +21,7 @@ export default function App() {
         <Route path="arupadai-veedu" element={<PlaceholderPage title="Arupadai Veedu" />} />
         <Route path="events" element={<EventsPage />} />
         <Route path="gallery" element={<GalleryPage />} />
-        <Route path="contact" element={<PlaceholderPage title="Contact Us" />} />
+        <Route path="contact" element={<ContactPage />} />
         <Route
           path="*"
           element={<PlaceholderPage title="Page Not Found" message="Sorry, we couldn't find that page." />}
