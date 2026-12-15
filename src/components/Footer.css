@@ -1,0 +1,97 @@
+.site-footer {
+  position: relative;
+  color: rgba(255, 248, 234, 0.85);
+  background: linear-gradient(180deg, #2a0d35 0%, #1b0722 100%);
+  border-top: 3px solid #e9b949;
+  /* leave room for the fixed audio player at the bottom-left on small screens */
+  padding-bottom: 76px;
+}
+
+/* gold toran edge, matching the header */
+.site-footer::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 7px;
+  background:
+    linear-gradient(135deg, #e9b949 50%, transparent 50%) 0 0 / 14px 7px repeat-x,
+    linear-gradient(225deg, #e9b949 50%, transparent 50%) 0 0 / 14px 7px repeat-x;
+}
+
+.site-footer__inner {
+  display: grid;
+  gap: var(--space-5);
+  padding-top: var(--space-7);
+  padding-bottom: var(--space-5);
+}
+
+.site-footer__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.site-footer__vel {
+  width: 48px;
+  height: 48px;
+}
+
+.site-footer__name {
+  font-family: var(--font-heading);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  color: #f6dc8f;
+}
+
+.site-footer__greeting {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: var(--fs-sm);
+  color: rgba(255, 248, 234, 0.75);
+}
+
+.site-footer__nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+}
+
+.site-footer__nav a {
+  font-size: var(--fs-sm);
+  transition: color var(--duration-fast) ease;
+}
+
+.site-footer__nav a:hover {
+  color: #f6dc8f;
+}
+
+.site-footer__copy {
+  padding: var(--space-4) var(--container-pad);
+  border-top: 1px solid rgba(233, 185, 73, 0.25);
+  font-size: var(--fs-xs);
+  text-align: center;
+  color: rgba(255, 248, 234, 0.6);
+}
+
+@media (min-width: 768px) {
+  .site-footer {
+    padding-bottom: 0;
+  }
+
+  .site-footer__inner {
+    grid-template-columns: auto 1fr;
+    align-items: center;
+  }
+
+  .site-footer__nav ul {
+    justify-content: flex-end;
+  }
+
+  /* keep the copyright clear of the minimised player */
+  .site-footer__copy {
+    padding-left: 270px;
+    padding-right: 270px;
+  }
+}

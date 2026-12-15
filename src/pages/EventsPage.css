@@ -1,0 +1,366 @@
+/* ==========================================================================
+   Events page: Palani Thaipoosam Festival 2027
+   A regular cream page in the site's style: heading, the festival artwork
+   beside the invitation and programme, then the details band.
+   ========================================================================== */
+
+.events-page {
+  --ev-gold: #d4a017;
+  --ev-line: rgba(212, 160, 23, 0.45);
+}
+
+/* ---------- Festival section ---------- */
+
+.event-main {
+  padding-top: clamp(1.5rem, 1rem + 2.5vw, 3rem);
+}
+
+.event-main__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+}
+
+.event-main__artwork {
+  justify-self: center;
+  width: min(100%, 440px);
+  padding: 6px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(145deg, #f6dc8f, #e9b949 40%, #b9831f);
+  box-shadow: 0 14px 32px rgba(62, 20, 77, 0.16);
+}
+
+.event-main__artwork img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: calc(var(--radius-lg) - 5px);
+}
+
+.event-main__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+.event-main__invitation {
+  font-size: var(--fs-lg);
+  line-height: 1.75;
+  color: var(--color-ink-muted);
+}
+
+.event-main__welcome {
+  font-family: var(--font-heading);
+  font-size: var(--fs-lg);
+  font-style: italic;
+  line-height: 1.6;
+  color: var(--color-violet);
+}
+
+/* ---------- Program schedule ---------- */
+
+.event-schedule {
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--ev-line);
+  border-radius: var(--radius-lg);
+  background: #fffaf0;
+  box-shadow: 0 8px 22px rgba(62, 20, 77, 0.08);
+}
+
+.event-schedule__title {
+  margin-bottom: var(--space-3);
+  font-family: var(--font-heading);
+  font-size: var(--fs-xl);
+  color: var(--color-violet);
+}
+
+.event-schedule__day + .event-schedule__day {
+  margin-top: var(--space-4);
+}
+
+.event-schedule__date {
+  margin-bottom: var(--space-2);
+  padding-bottom: var(--space-1);
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  font-weight: 700;
+  color: var(--color-ink);
+  border-bottom: 2px solid var(--ev-line);
+}
+
+.event-schedule__date sup {
+  font-size: 0.65em;
+}
+
+.event-schedule__weekday {
+  font-weight: 600;
+  color: var(--color-gold-deep);
+}
+
+.event-schedule__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-base);
+}
+
+.event-schedule__table td {
+  padding: 0.5rem 0.25rem;
+  border-bottom: 1px dashed var(--ev-line);
+  vertical-align: top;
+}
+
+.event-schedule__table tr:last-child td {
+  border-bottom: 0;
+}
+
+.event-schedule__program {
+  color: var(--color-ink);
+}
+
+.event-schedule__time {
+  width: 1%;
+  padding-left: var(--space-4) !important;
+  font-weight: 700;
+  white-space: nowrap;
+  text-align: right;
+  color: var(--color-violet);
+}
+
+/* Small phones: each program stacks above its time, no sideways scrolling */
+@media (max-width: 419.98px) {
+  .event-schedule {
+    padding: var(--space-3);
+  }
+
+  .event-schedule__table,
+  .event-schedule__table tbody,
+  .event-schedule__table tr,
+  .event-schedule__table td {
+    display: block;
+    width: 100%;
+  }
+
+  .event-schedule__table tr {
+    padding: 0.5rem 0;
+    border-bottom: 1px dashed var(--ev-line);
+  }
+
+  .event-schedule__table tr:last-child {
+    border-bottom: 0;
+  }
+
+  .event-schedule__table td {
+    padding: 0;
+    border: 0;
+  }
+
+  .event-schedule__time {
+    margin-top: 2px;
+    padding-left: 0 !important;
+    white-space: normal;
+    text-align: left;
+  }
+}
+
+/* ---------- Guru, details, Instagram & location ---------- */
+
+.event-info__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.event-guru {
+  justify-self: center;
+  width: min(100%, 240px);
+  text-align: center;
+}
+
+.event-guru__frame {
+  padding: 6px;
+  border-radius: 999px 999px 14px 14px;
+  background: linear-gradient(145deg, #ffe39a, #e9b949 40%, #a8741a);
+  box-shadow: 0 12px 26px rgba(62, 20, 77, 0.18);
+}
+
+.event-guru__frame > .image-placeholder {
+  border-radius: 999px 999px 10px 10px;
+}
+
+.event-guru__frame > img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  height: auto;
+  object-fit: cover;
+  object-position: center 20%;
+  border-radius: 999px 999px 10px 10px;
+}
+
+.event-guru__name {
+  display: inline-block;
+  margin-top: calc(-1 * var(--space-3));
+  position: relative;
+  padding: 0.4rem 1rem;
+  border: 1px solid var(--ev-gold);
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  color: #ffe39a;
+  background: linear-gradient(180deg, var(--color-violet-soft), var(--color-violet));
+}
+
+.event-card {
+  height: 100%;
+  padding: var(--space-5);
+  border: 1px solid var(--ev-line);
+  border-radius: var(--radius-lg);
+  background: #fffaf0;
+  box-shadow: 0 8px 22px rgba(62, 20, 77, 0.08);
+}
+
+.event-card__title {
+  margin-bottom: var(--space-4);
+  font-family: var(--font-heading);
+  font-size: var(--fs-xl);
+  color: var(--color-violet);
+}
+
+.event-details__list {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.event-details__item dt {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-gold-deep);
+}
+
+.event-details__item dd {
+  margin-top: var(--space-1);
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.event-details__item dd span {
+  display: block;
+  font-size: var(--fs-base);
+  font-weight: 400;
+  color: var(--color-ink-muted);
+}
+
+.event-details__blessing {
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--ev-line);
+  font-family: var(--font-heading);
+  font-style: italic;
+  line-height: 1.6;
+  color: var(--color-violet);
+}
+
+.event-connect {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.event-connect__instagram {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 44px;
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  color: var(--color-ink);
+  transition: color var(--duration-fast) ease;
+}
+
+.event-connect__instagram:hover {
+  color: var(--color-violet-soft);
+}
+
+.event-connect__instagram-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  color: #fff;
+  background: radial-gradient(circle at 30% 110%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285aeb 95%);
+}
+
+.event-connect__qr {
+  margin-top: var(--space-5);
+}
+
+.event-connect__qr .image-placeholder {
+  width: 170px;
+  border-radius: var(--radius-md);
+}
+
+.event-connect__qr img {
+  width: 170px;
+  height: 170px;
+  padding: 8px;
+  border-radius: var(--radius-md);
+  background: #fff;
+  border: 1px solid var(--ev-line);
+  image-rendering: pixelated;
+}
+
+.event-connect__qr figcaption {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: var(--space-2);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--color-ink);
+}
+
+/* ---------- Tablet ---------- */
+
+@media (min-width: 768px) {
+  .event-info__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .event-guru {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------- Desktop: artwork on one side, text on the other ---------- */
+
+@media (min-width: 960px) {
+  .event-main__grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(2rem, 1rem + 3vw, 4rem);
+    align-items: start;
+  }
+
+  .event-main__artwork {
+    position: sticky;
+    top: var(--space-5);
+    width: 100%;
+  }
+
+  .event-info__grid {
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .event-guru {
+    grid-column: auto;
+    width: 230px;
+  }
+}

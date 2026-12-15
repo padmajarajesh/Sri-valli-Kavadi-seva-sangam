@@ -1,0 +1,61 @@
+/* ==========================================================================
+   Lotus vine page borders (client-supplied artwork)
+   A transparent vine strip repeats down the left edge and, mirrored, the
+   right edge of every page's content. It is sized to the side margin so it
+   frames the content instead of covering it, and never takes clicks.
+   ========================================================================== */
+
+.page-surface {
+  --lotus-w: max(16px, calc(var(--container-pad) - 4px));
+  --lotus-opacity: 0.55;
+  --lotus-top: 0px;
+  position: relative;
+}
+
+.page-surface::before,
+.page-surface::after {
+  content: '';
+  position: absolute;
+  top: var(--lotus-top);
+  bottom: 0;
+  z-index: 5;
+  width: var(--lotus-w);
+  background: url('../assets/images/backgrounds/lotus-vine.png') center top / 100% auto repeat-y;
+  opacity: var(--lotus-opacity);
+  pointer-events: none;
+}
+
+.page-surface::before {
+  left: 0;
+}
+
+.page-surface::after {
+  right: 0;
+  transform: scaleX(-1);
+}
+
+/* Homepage: start below the hanging garlands */
+.page-surface--home {
+  --lotus-top: max(0px, calc(var(--garland-h, 0px) - 120px));
+}
+
+@media (min-width: 768px) {
+  .page-surface {
+    --lotus-opacity: 0.75;
+  }
+}
+
+/* Wide screens have real side margins: let the vine fill them */
+@media (min-width: 1240px) {
+  .page-surface {
+    --lotus-w: min(92px, calc((100vw - var(--container-max)) / 2 + var(--container-pad) - 6px));
+    --lotus-opacity: 0.9;
+  }
+}
+
+@media print {
+  .page-surface::before,
+  .page-surface::after {
+    display: none;
+  }
+}

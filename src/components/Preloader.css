@@ -1,0 +1,262 @@
+/* ==========================================================================
+   Homepage preloader
+   Baby Murugan medallion with an opening peacock-feather fan.
+   ========================================================================== */
+
+/* While loading: lock scrolling and hold homepage entrance animations */
+html.is-preloading,
+html.is-preloading body {
+  overflow: hidden;
+  background: #fbe9b0;
+}
+
+html.is-preloading .hero__intro > *,
+html.is-preloading .hero__figure,
+html.is-preloading .hero__blessing {
+  animation-play-state: paused;
+}
+
+.preloader {
+  --pl-gold: #e9b949;
+  --pl-gold-light: #f6dc8f;
+  --pl-cream: #fff8ea;
+  --pl-violet: #3e144d;
+  --pl-gold-deep: #a8741a;
+  --pl-m: 150px;                               /* medallion diameter */
+  --pl-h: calc(var(--pl-m) * 0.95);            /* feather length */
+
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-preloader, 1000);
+  display: grid;
+  place-items: center;
+  padding: var(--space-5);
+  overflow: hidden;
+  color: var(--pl-violet);
+  /* Light yellow watercolour (client-supplied background) */
+  background:
+    radial-gradient(circle at 50% 42%, rgba(255, 250, 238, 0.7) 0%, rgba(255, 250, 238, 0.2) 30%, transparent 60%),
+    url('../assets/images/backgrounds/yellow-watercolor.jpg') center / cover no-repeat,
+    #fbe9b0;
+  border-top: 3px solid var(--pl-gold);
+  border-bottom: 3px solid var(--pl-gold);
+  transition: opacity 0.7s ease, visibility 0s linear 0.7s;
+}
+
+/* Slowly turning golden rays */
+.preloader::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  width: 160vmax;
+  height: 160vmax;
+  margin: -80vmax 0 0 -80vmax;
+  background: repeating-conic-gradient(rgba(201, 150, 44, 0.1) 0deg 4deg, transparent 4deg 16deg);
+  mask-image: radial-gradient(circle, #000 6%, transparent 34%);
+  animation: pl-spin 90s linear infinite;
+  pointer-events: none;
+}
+
+.preloader__stage {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  animation: pl-appear 0.8s var(--ease-out, ease) both;
+  transition: transform 0.7s ease;
+}
+
+/* ---------- Emblem: feather fan + medallion ---------- */
+
+.preloader__emblem {
+  position: relative;
+  width: calc(var(--pl-h) * 2.15);
+  height: calc(var(--pl-h) + var(--pl-m) / 2 + 14px);
+}
+
+.preloader__fan {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% var(--pl-h);          /* pivot at the medallion centre */
+  animation: pl-sway 4.5s ease-in-out 1.4s infinite alternate;
+}
+
+.preloader__feather {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: calc(var(--pl-h) * 0.3386);
+  height: var(--pl-h);
+  margin-left: calc(var(--pl-h) * -0.1693);
+  transform-origin: 50% 100%;
+  transform: rotate(var(--angle));
+  animation: pl-feather-open 1s cubic-bezier(0.2, 0.9, 0.3, 1.15) var(--delay, 0.3s) both;
+  user-select: none;
+}
+
+.preloader__medallion {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--pl-h) - var(--pl-m) / 2);
+  width: var(--pl-m);
+  height: var(--pl-m);
+  margin-left: calc(var(--pl-m) / -2);
+  border-radius: 50%;
+  background: #111111;                        /* matches the artwork background */
+  border: 3px solid var(--pl-gold);
+  box-shadow:
+    0 0 0 5px rgba(255, 248, 234, 0.95),
+    0 0 0 6.5px rgba(201, 150, 44, 0.7),
+    0 10px 30px rgba(168, 116, 26, 0.35);
+  animation:
+    pl-medallion-in 0.9s var(--ease-out, ease) 0.1s both,
+    pl-glow 3.2s ease-in-out 1.2s infinite alternate;
+}
+
+/* Rotating dotted gold ring */
+.preloader__medallion::before {
+  content: '';
+  position: absolute;
+  inset: -15px;
+  border-radius: 50%;
+  border: 2px dotted rgba(168, 116, 26, 0.7);
+  animation: pl-spin 24s linear infinite;
+}
+
+.preloader__medallion img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  user-select: none;
+}
+
+/* ---------- Text ---------- */
+
+.preloader__welcome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  margin-top: var(--space-6);
+  animation: pl-rise 0.8s var(--ease-out, ease) 0.55s both;
+}
+
+.preloader__welcome-lead {
+  font-size: var(--fs-xs);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--pl-gold-deep);
+}
+
+.preloader__welcome-name {
+  font-family: var(--font-heading);
+  font-size: clamp(1.35rem, 1rem + 2vw, 2.1rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--pl-violet);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+/* Thin gold loading line with a travelling shimmer */
+.preloader__bar {
+  position: relative;
+  display: block;
+  width: 150px;
+  height: 2px;
+  margin-top: var(--space-5);
+  border-radius: 2px;
+  overflow: hidden;
+  background: rgba(168, 116, 26, 0.2);
+  animation: pl-rise 0.8s var(--ease-out, ease) 0.7s both;
+}
+
+.preloader__bar span {
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, var(--pl-gold-deep), transparent);
+  animation: pl-shimmer 1.4s ease-in-out infinite;
+}
+
+/* ---------- Exit ---------- */
+
+.preloader.is-leaving {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.preloader.is-leaving .preloader__stage {
+  transform: scale(1.04);
+}
+
+/* ---------- Larger screens ---------- */
+
+@media (min-width: 768px) {
+  .preloader {
+    --pl-m: 200px;
+  }
+}
+
+/* ---------- Keyframes ---------- */
+
+@keyframes pl-appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pl-medallion-in {
+  from { opacity: 0; transform: scale(0.82); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes pl-feather-open {
+  from { opacity: 0; transform: rotate(0deg) scaleY(0.55); }
+  /* "to" falls back to each feather's own rotate(var(--angle)) */
+}
+
+@keyframes pl-sway {
+  from { transform: rotate(-1.5deg); }
+  to { transform: rotate(1.5deg); }
+}
+
+@keyframes pl-glow {
+  from { box-shadow: 0 0 0 5px rgba(255, 248, 234, 0.95), 0 0 0 6.5px rgba(201, 150, 44, 0.7), 0 8px 24px rgba(168, 116, 26, 0.3); }
+  to { box-shadow: 0 0 0 5px rgba(255, 248, 234, 0.95), 0 0 0 6.5px rgba(201, 150, 44, 0.7), 0 10px 42px rgba(201, 150, 44, 0.55); }
+}
+
+@keyframes pl-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes pl-shimmer {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(250%); }
+}
+
+@keyframes pl-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- Reduced motion: still image, quick fade ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader,
+  .preloader *,
+  .preloader::before,
+  .preloader *::before {
+    animation: none !important;
+  }
+
+  .preloader {
+    transition: opacity 0.2s ease, visibility 0s linear 0.2s;
+  }
+
+  .preloader.is-leaving .preloader__stage {
+    transform: none;
+  }
+}

@@ -1,0 +1,49 @@
+.category-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px 4px 7px;
+  border-radius: var(--radius-full);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1;
+  pointer-events: none;
+  box-shadow: 0 2px 8px rgba(24, 6, 29, 0.25);
+}
+
+.category-badge img {
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+}
+
+/* Temple: cream and gold */
+.category-badge--temple {
+  color: #5a3a06;
+  background: linear-gradient(135deg, #fff6dc, #f3d27a);
+  border: 1px solid rgba(168, 116, 26, 0.55);
+}
+
+/* Lord Murugan: royal violet with gold */
+.category-badge--murugan {
+  color: #ffe6a3;
+  background: linear-gradient(135deg, #5e227a, #3e144d);
+  border: 1px solid rgba(243, 210, 122, 0.75);
+}
+
+.category-badge--compact {
+  top: 6px;
+  left: 6px;
+  padding: 4px;
+}
+
+/* Static (in-flow) variant used in captions and legends */
+.category-badge--inline {
+  position: static;
+  box-shadow: none;
+}

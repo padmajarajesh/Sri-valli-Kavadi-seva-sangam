@@ -1,0 +1,992 @@
+/* ==========================================================================
+   Tamil calendar sections: daily Panchangam sheet, Rasi Palan, festivals.
+   Sized to fit the calendar window without scrolling on common desktop and
+   phone screens. (Variables come from .cal-backdrop in modal.css.)
+   ========================================================================== */
+
+.cal-heading {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  line-height: 1.3;
+  text-align: center;
+  color: var(--cal-maroon);
+}
+
+.cal-intro {
+  margin-bottom: 8px;
+  font-size: 0.8125rem;
+  text-align: center;
+  color: var(--cal-ink-soft);
+}
+
+/* ornamental separator heading:  ── ❖ text ❖ ── */
+.cal-subhead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 6px;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--cal-maroon);
+}
+
+.cal-subhead:first-of-type {
+  margin-top: 0;
+}
+
+.cal-subhead::before,
+.cal-subhead::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--cal-gold));
+}
+
+.cal-subhead::after {
+  background: linear-gradient(90deg, var(--cal-gold), transparent);
+}
+
+.cal-subhead span::before,
+.cal-subhead span::after {
+  content: '❖';
+  margin-inline: 5px;
+  font-size: 0.7em;
+  color: var(--cal-gold);
+}
+
+.cal-subhead--warn {
+  color: #8a1222;
+}
+
+/* ---------- Buttons ---------- */
+
+.cal-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 4px 12px;
+  border: 1.5px solid var(--cal-gold);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--cal-maroon);
+  background: #fffaf0;
+  cursor: pointer;
+  transition: background var(--duration-fast) ease;
+}
+
+.cal-btn:hover {
+  background: #fff0cc;
+}
+
+.cal-btn--small {
+  min-height: 34px;
+  margin-top: 6px;
+}
+
+.cal-btn--fav.is-on {
+  color: #ffe39a;
+  background: linear-gradient(135deg, var(--cal-maroon), var(--cal-maroon-deep));
+}
+
+.cal-link {
+  display: block;
+  min-height: 34px;
+  margin: 4px auto 0;
+  padding: 4px 10px;
+  border: 0;
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--cal-violet);
+  background: none;
+  text-decoration: underline;
+  text-decoration-color: var(--cal-gold);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.cal-backdrop button:focus-visible {
+  outline: 3px solid var(--cal-gold);
+  outline-offset: 2px;
+}
+
+/* ---------- Status messages ---------- */
+
+.cal-status {
+  margin: 0 0 8px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  text-align: center;
+}
+
+.cal-status--loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--cal-ink-soft);
+}
+
+.cal-status__spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(201, 151, 31, 0.35);
+  border-top-color: var(--cal-maroon);
+  border-radius: 50%;
+  animation: cal-spin 800ms linear infinite;
+}
+
+.cal-status--notice {
+  color: var(--cal-ink-soft);
+  background: rgba(255, 250, 238, 0.85);
+  border: 1px dashed rgba(201, 151, 31, 0.8);
+}
+
+.cal-status--error {
+  color: #8a1222;
+  background: rgba(255, 235, 230, 0.85);
+  border: 1px solid rgba(138, 18, 34, 0.35);
+}
+
+.cal-source {
+  margin-top: 6px;
+  font-size: 0.6875rem;
+  text-align: center;
+  color: var(--cal-ink-soft);
+  margin-bottom: 6px;
+}
+
+@keyframes cal-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- The daily calendar page (like a printed Tamil daily sheet) ---------- */
+
+.cal-page {
+  --page-red: #b5121b;
+  --page-red-deep: #7d0a12;
+  --page-navy: #1b2a5e;
+  --page-pink: #e0187a;
+  --page-line: rgba(150, 102, 48, 0.75);
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 26px clamp(8px, 2vw, 16px) clamp(8px, 1.6vw, 14px);
+  border: 1px solid rgba(150, 102, 48, 0.55);
+  border-radius: 4px 4px 8px 8px;
+  background:
+    radial-gradient(ellipse 60% 40% at 85% 95%, rgba(176, 120, 40, 0.13), transparent 70%),
+    radial-gradient(ellipse 45% 35% at 8% 15%, rgba(176, 120, 40, 0.12), transparent 70%),
+    radial-gradient(ellipse 80% 60% at 50% 45%, rgba(255, 252, 240, 0.9), transparent 75%),
+    linear-gradient(180deg, #f8edd2, #efdcb2);
+  box-shadow:
+    0 1px 0 #fffaf0 inset,
+    0 10px 18px -12px rgba(60, 30, 5, 0.55),
+    0 2px 0 #e3cc9b,
+    0 4px 0 #d8bd86;
+}
+
+/* spiral binding: punched holes with wire loops */
+.cal-page__rings {
+  position: absolute;
+  top: 0;
+  left: 6%;
+  right: 6%;
+  height: 20px;
+  background:
+    radial-gradient(ellipse 3px 3.5px at 50% 15px, #3d2a17 90%, transparent 100%) 0 0 / 18px 20px repeat-x,
+    linear-gradient(90deg, transparent 6px, #6d6a66 6px, #d9d6d0 7.5px, #6d6a66 9px, transparent 9px) 0 0 / 18px 15px repeat-x;
+  pointer-events: none;
+}
+
+.cal-page__sketch {
+  position: absolute;
+  z-index: -1;
+  left: -1%;
+  top: 22px;
+  height: 92%;
+  width: auto;
+  color: rgba(120, 76, 30, 0.13);
+  pointer-events: none;
+}
+
+/* ---- Top half: English date | Tamil date ---- */
+
+.cal-page__top {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-bottom: 1.5px dashed var(--page-line);
+}
+
+.cal-half {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  padding: 0 clamp(4px, 1.5vw, 14px) 8px;
+  text-align: center;
+}
+
+.cal-half--tamil {
+  border-left: 1.5px dashed var(--page-line);
+}
+
+/* red banner with notched ends */
+.cal-ribbon {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: min(100%, 300px);
+  min-height: 38px;
+  padding: 3px 22px;
+  font-size: clamp(1rem, 0.85rem + 0.7vw, 1.3rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: #fff8e8;
+  background: linear-gradient(180deg, #c8202a, var(--page-red) 55%, var(--page-red-deep));
+  clip-path: polygon(0 0, 100% 0, 94% 50%, 100% 100%, 0 100%, 6% 50%);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.3);
+}
+
+.cal-ribbon--tamil {
+  font-size: clamp(0.95rem, 0.82rem + 0.6vw, 1.2rem);
+}
+
+.cal-ribbon__year {
+  font-size: 0.72em;
+  font-weight: 700;
+  color: #ffe3a3;
+}
+
+.cal-daynav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(2px, 1vw, 10px);
+}
+
+.cal-daynav__arrow {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(150, 102, 48, 0.6);
+  border-radius: 50%;
+  color: var(--page-red-deep);
+  background: rgba(255, 250, 236, 0.85);
+  cursor: pointer;
+  transition: background var(--duration-fast) ease;
+}
+
+.cal-daynav__arrow:hover {
+  background: #fff;
+}
+
+.cal-bignum {
+  font-family: 'Arial Black', 'Segoe UI Black', var(--font-body);
+  font-size: clamp(4rem, 2.6rem + 6vw, 6.6rem);
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  font-variant-numeric: lining-nums;
+}
+
+.cal-bignum--english {
+  min-width: 1.25em;
+  color: var(--page-navy);
+  text-shadow: 2px 2px 0 rgba(27, 42, 94, 0.12);
+}
+
+.cal-bignum--tamil {
+  color: var(--page-pink);
+  text-shadow: 2px 2px 0 rgba(224, 24, 122, 0.14);
+}
+
+.cal-half__caption {
+  display: flex;
+  flex-direction: column;
+  font-size: clamp(0.8rem, 0.72rem + 0.35vw, 0.95rem);
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--page-red-deep);
+}
+
+.cal-half__weekday {
+  font-weight: 700;
+  color: var(--page-navy);
+}
+
+.cal-today-tag {
+  position: absolute;
+  top: 44px;
+  left: 2px;
+  padding: 1px 8px;
+  border: 1px solid var(--page-red);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.6875rem;
+  font-weight: 800;
+  color: var(--page-red);
+  background: #fff6e3;
+  transform: rotate(-8deg);
+}
+
+.cal-today-tag--button {
+  color: #fff8e8;
+  background: var(--page-red);
+  cursor: pointer;
+}
+
+.cal-half__vel {
+  position: absolute;
+  right: 2px;
+  bottom: 0;
+  width: clamp(92px, 16vw, 170px);
+  height: auto;
+  transform: rotate(16deg);
+  transform-origin: 30% 100%;
+  filter: drop-shadow(1px 2px 1px rgba(80, 40, 0, 0.25));
+  pointer-events: none;
+}
+
+/* ---- Lower half: dashed boxes of "label : value" ---- */
+
+.cal-boxes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.cal-box {
+  position: relative;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-content: start;
+  column-gap: 6px;
+  row-gap: 2px;
+  padding: 7px 10px;
+  border: 1.5px dashed var(--page-line);
+  border-radius: 8px;
+  background: rgba(255, 251, 238, 0.72);
+}
+
+.cal-box--sun,
+.cal-box--times {
+  padding-right: 40px;
+}
+
+.cal-box__icon {
+  position: absolute;
+  top: 50%;
+  right: 9px;
+  transform: translateY(-50%);
+}
+
+.cal-box--sun .cal-box__icon {
+  color: #e7a10e;
+  fill: rgba(250, 196, 40, 0.45);
+}
+
+.cal-box--times .cal-box__icon {
+  color: #7d2f7b;
+}
+
+.cal-row {
+  display: contents;
+}
+
+.cal-row__label {
+  font-size: 0.8125rem;
+  font-weight: 800;
+  line-height: 1.45;
+  color: var(--page-red-deep);
+}
+
+.cal-row__label::after {
+  content: ' :';
+  color: var(--cal-ink-soft);
+}
+
+.cal-row__value {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--cal-ink);
+}
+
+.cal-row__value.is-empty {
+  color: var(--cal-ink-soft);
+}
+
+.cal-row__time {
+  font-weight: 700;
+  color: var(--page-navy);
+}
+
+.cal-row__then {
+  font-weight: 500;
+  color: var(--cal-ink-soft);
+}
+
+@media (max-width: 599.98px) {
+  .cal-daynav {
+    gap: 0;
+  }
+
+  /* on phones the tag sits in the ribbon's corner, clear of the arrows */
+  .cal-today-tag {
+    top: -6px;
+    left: -4px;
+    z-index: 1;
+    padding: 0 6px;
+    font-size: 0.625rem;
+  }
+
+  .cal-daynav__arrow {
+    width: 28px;
+    height: 28px;
+  }
+
+  .cal-ribbon {
+    padding-inline: 14px;
+  }
+}
+
+@media (min-width: 640px) {
+  .cal-boxes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cal-row__label,
+  .cal-row__value {
+    font-size: 0.875rem;
+  }
+}
+
+/* ---------- Rasi tab: the Moon today ---------- */
+
+.rasi-moon {
+  margin: -2px 0 8px;
+  padding: 4px 10px;
+  border: 1.5px dashed rgba(150, 102, 48, 0.6);
+  border-radius: 8px;
+  font-size: 0.8125rem;
+  text-align: center;
+  background: rgba(255, 251, 238, 0.72);
+}
+
+.rasi-moon strong {
+  color: #7d0a12;
+}
+
+.rasi-detail__sky {
+  margin: 0 0 6px;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--cal-ink);
+}
+
+.rasi-detail__sky .is-warning {
+  margin-top: 3px;
+  padding: 3px 8px;
+  border-left: 3px solid #b5121b;
+  color: #7d0a12;
+  background: rgba(181, 18, 27, 0.07);
+}
+
+/* ---------- Rasi Palan ---------- */
+
+.rasi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 8px;
+}
+
+@media (min-width: 640px) {
+  .rasi-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 8px;
+  }
+}
+
+.rasi-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  width: 100%;
+  min-height: 70px;
+  padding: 7px 2px 5px;
+  border: 1px solid rgba(201, 151, 31, 0.6);
+  border-radius: 9px;
+  font: inherit;
+  color: var(--cal-maroon);
+  background: #fffaf0;
+  cursor: pointer;
+  transition: transform var(--duration-fast) ease, background var(--duration-fast) ease;
+}
+
+.rasi-tile:hover {
+  transform: translateY(-2px);
+  background: #fff3d6;
+}
+
+.rasi-tile__num {
+  position: absolute;
+  top: 2px;
+  left: 5px;
+  font-size: 0.625rem;
+  color: var(--cal-ink-soft);
+}
+
+.rasi-tile__symbol {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-family: 'Segoe UI Symbol', 'Noto Sans Symbols', 'DejaVu Sans', sans-serif;
+  font-size: 1.1rem;
+  line-height: 1;
+  color: var(--cal-maroon);
+  background: radial-gradient(circle, #fff7e0 55%, #f3d27a 100%);
+  border: 1.5px solid var(--cal-gold);
+}
+
+.rasi-tile__name {
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.rasi-tile__star {
+  position: absolute;
+  top: 2px;
+  right: 4px;
+  color: #d08a00;
+}
+
+.rasi-tile.is-favourite {
+  border-color: var(--cal-gold);
+  box-shadow: 0 0 0 2px rgba(243, 210, 122, 0.9);
+}
+
+.rasi-tile.is-selected {
+  color: #fff3d6;
+  background: linear-gradient(160deg, var(--cal-maroon), var(--cal-maroon-deep));
+  border-color: var(--cal-gold);
+}
+
+.rasi-tile.is-selected .rasi-tile__num,
+.rasi-tile.is-selected .rasi-tile__star {
+  color: var(--cal-gold-light);
+}
+
+.rasi-detail {
+  position: relative;
+  overflow: hidden;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fffaf0;
+  border: 1px solid rgba(201, 151, 31, 0.6);
+  box-shadow: inset 0 0 0 3px #fffaf0, inset 0 0 0 4px rgba(201, 151, 31, 0.3);
+}
+
+.rasi-detail__hint {
+  font-size: 0.875rem;
+  text-align: center;
+  color: var(--cal-ink-soft);
+}
+
+.rasi-detail__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+
+.rasi-detail__symbol {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  font-family: 'Segoe UI Symbol', 'Noto Sans Symbols', 'DejaVu Sans', sans-serif;
+  font-size: 1.35rem;
+  color: #fff3d6;
+  background: linear-gradient(160deg, var(--cal-maroon), var(--cal-maroon-deep));
+  border: 2px solid var(--cal-gold);
+}
+
+.rasi-detail__titles {
+  flex: 1 1 120px;
+  min-width: 0;
+}
+
+.rasi-detail__name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  line-height: 1.3;
+  color: var(--cal-maroon);
+}
+
+.rasi-detail__badge {
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 0.625rem;
+  font-weight: 700;
+  color: var(--cal-violet);
+  background: var(--cal-gold-light);
+}
+
+.rasi-detail__lord {
+  font-size: 0.75rem;
+  color: var(--cal-ink-soft);
+}
+
+.rasi-detail__saved {
+  margin-top: 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #5a1f6b;
+}
+
+.rasi-detail__label {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px dotted rgba(201, 151, 31, 0.7);
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  color: var(--cal-maroon);
+}
+
+.rasi-detail__text {
+  margin-top: 3px;
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: var(--cal-ink);
+}
+
+/* ---------- Festivals ---------- */
+
+.fest-list {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.fest-item {
+  border-radius: 9px;
+  background: #fffaf0;
+  border: 1px solid rgba(201, 151, 31, 0.55);
+}
+
+.fest-item.is-today {
+  background: linear-gradient(135deg, #fff3d0, #fde3a1);
+  border: 2px solid var(--cal-gold);
+  box-shadow: 0 0 0 2px rgba(243, 210, 122, 0.45);
+}
+
+.fest-item__row {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 5px 10px 5px 5px;
+  border: 0;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  background: none;
+  cursor: pointer;
+}
+
+.fest-item__date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 3px 0;
+  border-radius: 6px;
+  color: #fff3d6;
+  background: linear-gradient(160deg, var(--cal-maroon), var(--cal-maroon-deep));
+  border: 1px solid var(--cal-gold);
+}
+
+.fest-item__day {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+.fest-item__month {
+  font-size: 0.5625rem;
+  line-height: 1.3;
+  color: var(--cal-gold-light);
+}
+
+.fest-item__main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.fest-item__name {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--cal-maroon);
+}
+
+.fest-item__when {
+  font-size: 0.75rem;
+  color: var(--cal-ink-soft);
+}
+
+.fest-item__badge {
+  display: inline-block;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-weight: 700;
+  color: #fff3d6;
+  background: #a0162a;
+}
+
+.fest-item__chev {
+  color: var(--cal-violet);
+  transition: transform var(--duration-fast) ease;
+}
+
+.fest-item__chev.is-flipped {
+  transform: rotate(180deg);
+}
+
+.fest-item__details {
+  padding: 0 12px 8px 69px;
+}
+
+.fest-item__details p {
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  color: var(--cal-ink);
+}
+
+.fest-item__note {
+  margin-top: 2px;
+  font-size: 0.75rem !important;
+  font-weight: 700;
+  color: #8a3a0c !important;
+}
+
+/* About the observances: chips + one description */
+.obs-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+}
+
+.obs-chip {
+  min-height: 32px;
+  padding: 3px 11px;
+  border: 1px solid rgba(201, 151, 31, 0.75);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--cal-maroon);
+  background: #fffaf0;
+  cursor: pointer;
+}
+
+.obs-chip:hover {
+  background: #fff0cc;
+}
+
+.obs-chip.is-active {
+  color: #ffe39a;
+  background: linear-gradient(135deg, var(--cal-maroon), var(--cal-maroon-deep));
+  border-color: var(--cal-gold);
+}
+
+.obs-desc {
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: 9px;
+  background: rgba(255, 250, 240, 0.9);
+  border: 1px solid rgba(201, 151, 31, 0.5);
+  border-left: 4px solid var(--cal-gold);
+}
+
+.obs-desc__name {
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  color: var(--cal-maroon);
+}
+
+.obs-desc__text {
+  margin-top: 2px;
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  color: var(--cal-ink-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cal-status__spinner {
+    animation-duration: 2s;
+  }
+
+  .rasi-tile:hover {
+    transform: none;
+  }
+}
+
+/* ---------- Short phone screens (e.g. 360 × 740): tighter spacing so each tab still fits ---------- */
+@media (max-width: 599.98px) and (max-height: 799.98px) {
+  .cal-page {
+    padding-top: 22px;
+  }
+
+  .cal-ribbon {
+    min-height: 32px;
+  }
+
+  .cal-bignum {
+    font-size: 3.6rem;
+  }
+
+  .cal-boxes {
+    gap: 5px;
+    margin-top: 6px;
+  }
+
+  .cal-box {
+    padding: 4px 8px;
+    row-gap: 0;
+  }
+
+  .cal-row__label,
+  .cal-row__value {
+    font-size: 0.75rem;
+    line-height: 1.4;
+  }
+
+  .cal-heading {
+    font-size: 1rem;
+  }
+
+  .rasi-tile {
+    min-height: 60px;
+    padding: 5px 1px 4px;
+  }
+
+  .rasi-tile__symbol {
+    width: 27px;
+    height: 27px;
+    font-size: 0.95rem;
+  }
+
+  .rasi-tile__name {
+    font-size: 0.6875rem;
+  }
+
+  .rasi-detail {
+    margin-top: 8px;
+    padding: 8px 10px;
+  }
+
+  .rasi-detail__symbol {
+    width: 36px;
+    height: 36px;
+    font-size: 1.15rem;
+  }
+
+  .rasi-detail__text {
+    font-size: 0.8125rem;
+    line-height: 1.6;
+  }
+
+  .fest-list {
+    gap: 4px;
+  }
+
+  .fest-item__row {
+    grid-template-columns: 46px minmax(0, 1fr) auto;
+    padding: 3px 8px 3px 4px;
+  }
+
+  .fest-item__day {
+    font-size: 1rem;
+  }
+
+  .fest-item__name {
+    font-size: 0.875rem;
+  }
+
+  .obs-chip {
+    min-height: 28px;
+    padding: 2px 8px;
+    font-size: 0.6875rem;
+  }
+
+  .obs-desc {
+    padding: 6px 10px;
+  }
+
+  .obs-desc__text {
+    font-size: 0.75rem;
+    line-height: 1.55;
+  }
+}
+
+/* Very short phones (e.g. 375 × 667) */
+@media (max-width: 599.98px) and (max-height: 699.98px) {
+  .cal-bignum {
+    font-size: 3rem;
+  }
+
+  .cal-half__caption {
+    font-size: 0.75rem;
+  }
+
+  .cal-row__label,
+  .cal-row__value {
+    font-size: 0.7rem;
+    line-height: 1.35;
+  }
+
+  .cal-heading {
+    font-size: 0.9375rem;
+  }
+
+  .obs-desc__text {
+    font-size: 0.6875rem;
+  }
+}

@@ -1,0 +1,162 @@
+/* Mobile: shaft on the left, cards to the right. Desktop: shaft centred, cards alternate. */
+
+.vel-timeline {
+  --shaft-x: 22px;
+  position: relative;
+  max-width: 960px;
+  margin-inline: auto;
+}
+
+.vel-timeline__head {
+  position: relative;
+  z-index: 1;
+  width: 120px;
+  margin-left: calc(var(--shaft-x) - 60px);
+  margin-bottom: -18px;
+}
+
+.vel-timeline__head img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 4px 8px rgba(90, 45, 10, 0.3));
+}
+
+.vel-timeline__list {
+  position: relative;
+  display: grid;
+  gap: var(--space-5);
+  padding: var(--space-5) 0 var(--space-6);
+}
+
+/* The golden shaft */
+.vel-timeline__list::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--shaft-x) - 3px);
+  width: 6px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #b9831f, #f6dc8f 45%, #c9962c);
+  box-shadow: 0 0 10px rgba(233, 185, 73, 0.35);
+}
+
+/* Small pointed base at the end of the shaft */
+.vel-timeline__list::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: calc(var(--shaft-x) - 7px);
+  border: 7px solid transparent;
+  border-top: 12px solid #c9962c;
+}
+
+.vel-timeline__item {
+  position: relative;
+  padding-left: calc(var(--shaft-x) + 26px);
+}
+
+.vel-timeline__node {
+  position: absolute;
+  top: 22px;
+  left: calc(var(--shaft-x) - 9px);
+  width: 18px;
+  height: 18px;
+  background: linear-gradient(135deg, #f6dc8f, #e9b949);
+  border: 3px solid var(--color-cream);
+  box-shadow: 0 0 0 1.5px #c9962c;
+  transform: rotate(45deg);
+}
+
+.vel-timeline__card {
+  position: relative;
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--color-white);
+  border: 1px solid rgba(212, 160, 23, 0.4);
+  box-shadow: 0 8px 22px rgba(62, 20, 77, 0.08);
+}
+
+.vel-timeline__item.is-placeholder .vel-timeline__card {
+  border-style: dashed;
+}
+
+.vel-timeline__year {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-gold-deep);
+}
+
+.vel-timeline__title {
+  margin-top: 2px;
+  font-family: var(--font-heading);
+  font-size: var(--fs-lg);
+  color: var(--color-violet);
+}
+
+.vel-timeline__text {
+  margin-top: var(--space-1);
+  font-size: var(--fs-sm);
+  color: var(--color-ink-muted);
+}
+
+.vel-timeline__tag {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  padding: 1px 8px;
+  border-radius: var(--radius-full);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-gold-deep);
+  background: rgba(233, 185, 73, 0.15);
+}
+
+@media (min-width: 768px) {
+  .vel-timeline {
+    --shaft-x: 50%;
+  }
+
+  .vel-timeline__head {
+    width: 150px;
+    margin-left: calc(50% - 75px);
+  }
+
+  .vel-timeline__list {
+    gap: var(--space-4);
+  }
+
+  .vel-timeline__item {
+    width: 50%;
+    padding-left: 0;
+    padding-right: 40px;
+  }
+
+  .vel-timeline__item:nth-child(even) {
+    margin-left: 50%;
+    padding-left: 40px;
+    padding-right: 0;
+  }
+
+  .vel-timeline__node {
+    left: auto;
+    right: -9px;
+  }
+
+  .vel-timeline__item:nth-child(even) .vel-timeline__node {
+    left: -9px;
+    right: auto;
+  }
+
+  .vel-timeline__item:nth-child(odd) .vel-timeline__card {
+    text-align: right;
+  }
+
+  .vel-timeline__item:nth-child(odd) .vel-timeline__tag {
+    right: auto;
+    left: var(--space-3);
+  }
+}

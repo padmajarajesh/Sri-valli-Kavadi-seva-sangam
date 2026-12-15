@@ -1,0 +1,105 @@
+/* ==========================================================================
+   Hanging flower garlands (homepage decoration)
+   They hang from the top of the wrapper (the header) at both screen edges.
+   --garland-h sets the size per breakpoint; width follows the image ratio.
+   --garland-gutter tells content how much side space to keep clear.
+   ========================================================================== */
+
+.garlands {
+  --garland-h: 180px;               /* mobile: small */
+  --garland-w: calc(var(--garland-h) * 0.172);
+  --garland-inset: 4px;             /* distance from the screen edge */
+  --garland-swing: 1.6deg;          /* swing amplitude either side */
+
+  position: relative;
+  overflow-x: clip;                 /* swinging tips never cause sideways scroll */
+}
+
+.garlands--on {
+  /* width + edge inset + sideways sway at the tip (~sin 2.3deg = 0.04) + breathing room */
+  --garland-gutter: calc(var(--garland-w) + var(--garland-inset) + var(--garland-h) * 0.04 + 4px);
+}
+
+/* Decoration layer sits above the header and never takes clicks */
+.garlands__layer {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 0;
+  z-index: var(--z-garland, 150);
+  pointer-events: none;
+}
+
+.garlands__garland {
+  position: absolute;
+  top: 0;                           /* hang from the top edge of the header */
+  width: var(--garland-w);
+  height: var(--garland-h);
+  transform-origin: 50% 0;          /* pivot at the hanging attachment point */
+  will-change: transform;
+  animation: garland-swing var(--garland-duration, 4.6s) ease-in-out infinite alternate;
+}
+
+.garlands__garland img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 5px rgba(90, 45, 10, 0.28));
+  user-select: none;
+}
+
+.garlands__garland--left {
+  left: var(--garland-inset);
+  --garland-duration: 4.6s;
+  animation-delay: -0.6s;
+}
+
+.garlands__garland--right {
+  right: var(--garland-inset);
+  --garland-duration: 5.3s;
+  animation-delay: -2.9s;
+  animation-direction: alternate-reverse;
+}
+
+/* Pendulum: ease-in-out alternating between the two extremes gives a natural sway */
+@keyframes garland-swing {
+  from {
+    transform: rotate(calc(var(--garland-swing) * -1));
+  }
+  to {
+    transform: rotate(var(--garland-swing));
+  }
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+  .garlands {
+    --garland-h: 340px;
+    --garland-inset: 8px;
+    --garland-swing: 2deg;
+  }
+}
+
+/* Laptop / desktop */
+@media (min-width: 1024px) {
+  .garlands {
+    --garland-h: 420px;
+    --garland-inset: 12px;
+    --garland-swing: 2.2deg;
+  }
+}
+
+@media (min-width: 1280px) {
+  .garlands {
+    --garland-h: 560px;
+    --garland-inset: 18px;
+  }
+}
+
+/* Reduced motion: hang still and straight */
+@media (prefers-reduced-motion: reduce) {
+  .garlands__garland {
+    animation: none !important;
+    transform: none;
+  }
+}

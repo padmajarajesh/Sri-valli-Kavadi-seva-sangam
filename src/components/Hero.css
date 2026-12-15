@@ -1,0 +1,247 @@
+/* ==========================================================================
+   Homepage hero: welcome text (left) + framed client artwork (right)
+   Mobile first: stacked, text then image. Respects --garland-gutter.
+   ========================================================================== */
+
+.hero {
+  --hero-violet: #3e144d;
+  --hero-violet-soft: #6f2c8f;
+  --hero-gold: #e9b949;
+  --hero-gold-deep: #b9831f;
+  --hero-gold-light: #f6dc8f;
+  --hero-gutter: max(var(--container-pad, 1rem), var(--garland-gutter, 0px));
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 60% 60% at 72% 55%, rgba(233, 185, 73, 0.28), transparent 70%),
+    radial-gradient(ellipse 90% 40% at 50% 100%, rgba(111, 44, 143, 0.08), transparent 70%),
+    linear-gradient(180deg, #fff8ea 0%, #fdf0d5 100%);
+}
+
+/* Soft sun rays behind the artwork */
+.hero::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 68%;
+  width: 150vmax;
+  height: 150vmax;
+  transform: translate(-50%, -50%);
+  background: repeating-conic-gradient(from 0deg, rgba(233, 185, 73, 0.09) 0deg 5deg, transparent 5deg 15deg);
+  mask-image: radial-gradient(circle, #000 8%, transparent 40%);
+  pointer-events: none;
+}
+
+.hero__inner {
+  display: grid;
+  gap: var(--space-6);
+  justify-items: center;
+  max-width: calc(var(--container-max, 1200px) + 2 * var(--garland-gutter, 0px));
+  margin-inline: auto;
+  padding: var(--space-6) var(--hero-gutter) var(--space-7);
+}
+
+/* ---------- Text ---------- */
+
+.hero__intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  max-width: 36rem;
+  text-align: center;
+}
+
+.hero__kicker {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--hero-gold-deep);
+}
+
+.hero__title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.65rem, 1.15rem + 2.4vw, 3rem);
+  line-height: 1.15;
+  color: var(--hero-violet);
+}
+
+.hero__divider {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.hero__divider-line {
+  width: clamp(48px, 10vw, 80px);
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, var(--hero-gold));
+}
+
+.hero__divider-line:last-child {
+  background: linear-gradient(90deg, var(--hero-gold), transparent);
+}
+
+.hero__divider-gem {
+  width: 9px;
+  height: 9px;
+  background: var(--hero-gold);
+  transform: rotate(45deg);
+  box-shadow: 0 0 0 3px rgba(233, 185, 73, 0.25);
+}
+
+.hero__text {
+  font-size: var(--fs-lg);
+  color: var(--color-ink-muted, #6b5446);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+/* ---------- Framed artwork ---------- */
+
+.hero__figure {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.hero__frame {
+  position: relative;
+  width: min(100%, 400px);
+  padding: 7px;
+  border-radius: 14px;
+  background: linear-gradient(145deg, var(--hero-gold-light), var(--hero-gold) 35%, var(--hero-gold-deep) 70%, var(--hero-gold-light));
+  box-shadow:
+    0 18px 40px rgba(62, 20, 77, 0.22),
+    0 4px 10px rgba(62, 20, 77, 0.15);
+}
+
+.hero__frame::before {
+  content: '';
+  position: absolute;
+  inset: -9px;
+  border: 1.5px solid rgba(201, 150, 44, 0.65);
+  border-radius: 20px;
+  pointer-events: none;
+}
+
+.hero__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  border: 2px solid #fff8ea;
+  background: #efe2c4;
+}
+
+.hero__corner {
+  position: absolute;
+  z-index: 1;
+  width: 12px;
+  height: 12px;
+  background: var(--hero-gold);
+  border: 2px solid #fff8ea;
+  transform: rotate(45deg);
+  box-shadow: 0 1px 3px rgba(62, 20, 77, 0.3);
+}
+
+.hero__corner--tl { top: -15px; left: -15px; }
+.hero__corner--tr { top: -15px; right: -15px; }
+.hero__corner--bl { bottom: -15px; left: -15px; }
+.hero__corner--br { bottom: -15px; right: -15px; }
+
+/* ---------- Entrance animation ---------- */
+
+.hero__intro > *,
+.hero__figure {
+  animation: hero-rise 0.9s var(--ease-out, ease) both;
+}
+
+.hero__intro > :nth-child(2) { animation-delay: 0.08s; }
+.hero__intro > :nth-child(3) { animation-delay: 0.14s; }
+.hero__intro > :nth-child(4) { animation-delay: 0.2s; }
+.hero__intro > :nth-child(5) { animation-delay: 0.26s; }
+
+.hero__figure {
+  animation-name: hero-reveal;
+  animation-duration: 1.1s;
+  animation-delay: 0.2s;
+}
+
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes hero-reveal {
+  from { opacity: 0; transform: translateY(18px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- Tablet ---------- */
+
+@media (min-width: 768px) {
+  .hero__inner {
+    padding-top: var(--space-7);
+    padding-bottom: var(--space-8);
+  }
+
+  .hero__frame {
+    padding: 9px;
+  }
+}
+
+/* ---------- Desktop: text left, image right ---------- */
+
+@media (min-width: 1024px) {
+  .hero__inner {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items: center;
+    gap: var(--space-7);
+    padding-block: var(--space-7);
+  }
+
+  .hero__intro {
+    align-items: flex-start;
+    text-align: left;
+    justify-self: end;
+  }
+
+  .hero__divider-line:first-child {
+    display: none;
+  }
+
+  .hero__actions {
+    justify-content: flex-start;
+  }
+
+  .hero__figure {
+    justify-content: flex-start;
+  }
+
+  /* height-aware so the whole painting fits on screen */
+  .hero__frame {
+    width: min(100%, 440px, calc(72vh * 0.7267));
+    width: min(100%, 440px, calc(72dvh * 0.7267));
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__intro > *,
+  .hero__figure {
+    animation: none !important;
+  }
+}

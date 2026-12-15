@@ -1,0 +1,25 @@
+.contact-preview {
+  position: relative;
+  overflow: hidden;
+  color: var(--color-cream);
+  background:
+    radial-gradient(ellipse 60% 90% at 50% 0%, rgba(233, 185, 73, 0.22), transparent 70%),
+    linear-gradient(100deg, #250b2f 0%, #541d6b 50%, #250b2f 100%);
+}
+
+.contact-preview__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.contact-preview .section-heading {
+  margin-bottom: var(--space-4);
+}
+
+.contact-preview__text {
+  max-width: 32rem;
+  margin-bottom: var(--space-5);
+  color: rgba(255, 248, 234, 0.85);
+}

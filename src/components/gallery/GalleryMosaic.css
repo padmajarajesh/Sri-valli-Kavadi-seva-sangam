@@ -1,0 +1,199 @@
+/* ==========================================================================
+   Photo wall: masonry columns, photos at their natural shape
+   ========================================================================== */
+
+.mosaic {
+  columns: 2 150px;
+  column-gap: clamp(0.6rem, 0.3rem + 1vw, 1.1rem);
+}
+
+@media (min-width: 640px) {
+  .mosaic {
+    columns: 3 200px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .mosaic {
+    columns: 4 220px;
+  }
+}
+
+.mosaic__item {
+  break-inside: avoid;
+  margin-bottom: clamp(0.6rem, 0.3rem + 1vw, 1.1rem);
+  animation: mosaic-in 650ms var(--ease-out) both;
+  animation-delay: calc(var(--i) * 55ms);
+}
+
+@keyframes mosaic-in {
+  from { opacity: 0; transform: translateY(18px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+
+.mosaic__tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 14px;
+  background: var(--color-sandal);
+  box-shadow: 0 6px 18px rgba(62, 20, 77, 0.12);
+  cursor: zoom-in;
+  transition: transform var(--duration-base) var(--ease-out), box-shadow var(--duration-base) ease;
+}
+
+.mosaic__tile > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 900ms var(--ease-out), filter var(--duration-base) ease;
+}
+
+/* gold inner frame, drawn on hover */
+.mosaic__tile::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  z-index: 2;
+  border: 1.5px solid rgba(246, 220, 143, 0.95);
+  border-radius: 9px;
+  opacity: 0;
+  transform: scale(1.04);
+  pointer-events: none;
+  transition: opacity var(--duration-base) ease, transform var(--duration-base) var(--ease-out);
+}
+
+/* violet veil behind the caption */
+.mosaic__tile::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, transparent 45%, rgba(24, 6, 29, 0.88));
+  opacity: 0;
+  transition: opacity var(--duration-base) ease;
+  pointer-events: none;
+}
+
+.mosaic__tile .category-badge {
+  z-index: 3;
+}
+
+.mosaic__zoom {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: #ffe6a3;
+  background: rgba(27, 7, 34, 0.6);
+  opacity: 0;
+  transform: scale(0.7);
+  transition: opacity var(--duration-base) ease, transform var(--duration-base) var(--ease-out);
+}
+
+.mosaic__caption {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 14px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity var(--duration-base) ease, transform var(--duration-base) var(--ease-out);
+}
+
+.mosaic__temple {
+  font-family: var(--font-heading);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--color-gold-soft);
+}
+
+.mosaic__text {
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  color: #fff3d6;
+}
+
+/* Hover / keyboard focus: lift, slow zoom, frame and caption */
+.mosaic__tile:hover,
+.mosaic__tile:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 30px rgba(62, 20, 77, 0.25), 0 0 0 2px rgba(233, 185, 73, 0.6);
+}
+
+.mosaic__tile:hover > img,
+.mosaic__tile:focus-visible > img {
+  transform: scale(1.06);
+  filter: saturate(1.1);
+}
+
+.mosaic__tile:hover::before,
+.mosaic__tile:focus-visible::before,
+.mosaic__tile:hover::after,
+.mosaic__tile:focus-visible::after,
+.mosaic__tile:hover .mosaic__zoom,
+.mosaic__tile:focus-visible .mosaic__zoom,
+.mosaic__tile:hover .mosaic__caption,
+.mosaic__tile:focus-visible .mosaic__caption {
+  opacity: 1;
+  transform: none;
+}
+
+.mosaic__tile:focus-visible {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+/* Touch screens have no hover: keep a short caption visible */
+@media (hover: none) {
+  .mosaic--named .mosaic__tile::after {
+    opacity: 0.85;
+    background: linear-gradient(180deg, transparent 62%, rgba(24, 6, 29, 0.85));
+  }
+
+  .mosaic__caption {
+    left: 10px;
+    right: 10px;
+    bottom: 8px;
+    opacity: 1;
+    transform: none;
+  }
+
+  .mosaic__text {
+    display: none;
+  }
+
+  .mosaic__temple {
+    font-size: 0.875rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mosaic__item {
+    animation: none;
+  }
+
+  .mosaic__tile,
+  .mosaic__tile > img {
+    transition: none;
+  }
+
+  .mosaic__tile:hover,
+  .mosaic__tile:hover > img {
+    transform: none;
+  }
+}

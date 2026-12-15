@@ -1,0 +1,73 @@
+.activities__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.activities__card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 8px 22px rgba(62, 20, 77, 0.14);
+}
+
+.activities__image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+.activities__card:hover .activities__image {
+  transform: scale(1.04);
+}
+
+/* Five cards on two columns: the last one spans the row as a wide banner */
+.activities__card:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.activities__card:last-child:nth-child(odd) .activities__image {
+  aspect-ratio: 16 / 9;
+}
+
+/* Caption sits over the lower part of the image */
+.activities__caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: var(--space-6) var(--space-3) var(--space-3);
+  color: var(--color-cream);
+  background: linear-gradient(180deg, transparent, rgba(37, 11, 47, 0.85) 45%);
+}
+
+.activities__title {
+  font-family: var(--font-heading);
+  font-size: var(--fs-lg);
+  color: #f6dc8f;
+}
+
+.activities__note {
+  font-size: var(--fs-xs);
+  line-height: 1.45;
+  color: rgba(255, 248, 234, 0.88);
+}
+
+@media (min-width: 1024px) {
+  .activities__grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+
+  .activities__card:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+
+  .activities__card:last-child:nth-child(odd) .activities__image {
+    aspect-ratio: 4 / 5;
+  }
+
+  .activities__note {
+    font-size: var(--fs-sm);
+  }
+}

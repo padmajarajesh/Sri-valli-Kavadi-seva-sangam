@@ -1,0 +1,174 @@
+/* ==========================================================================
+   Floating Tamil calendar button: a small tear-off daily sheet,
+   fixed bottom-right (the audio player sits bottom-left).
+   ========================================================================== */
+
+.cal-fab {
+  --cal-fab-w: 62px;
+  position: fixed;
+  right: max(14px, var(--safe-right, 0px));
+  bottom: max(14px, var(--safe-bottom, 0px));
+  z-index: var(--z-calendar, 200);
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font-family: var(--font-body);
+  animation: cal-fab-float 3.6s ease-in-out infinite;
+  transition: opacity var(--duration-base) ease, visibility var(--duration-base) ease;
+}
+
+.cal-fab__sheet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: var(--cal-fab-w);
+  padding-bottom: 5px;
+  overflow: hidden;
+  border-radius: 9px;
+  background:
+    radial-gradient(circle at 50% 70%, rgba(233, 185, 73, 0.16), transparent 65%),
+    linear-gradient(180deg, #fffaf0, #f6e6c4);
+  border: 2px solid #d4a017;
+  box-shadow:
+    0 0 0 2px #3e144d,
+    0 10px 24px rgba(37, 11, 47, 0.4);
+  transition: transform var(--duration-base) var(--ease-out), box-shadow var(--duration-base) var(--ease-out);
+}
+
+/* Binding rings */
+.cal-fab__rings {
+  position: absolute;
+  top: 3px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-around;
+  padding-inline: 12px;
+}
+
+.cal-fab__rings i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #f3d27a;
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.4);
+}
+
+.cal-fab__month {
+  width: 100%;
+  padding: 11px 2px 3px;
+  font-size: 0.625rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+  white-space: nowrap;
+  color: #ffe39a;
+  background: linear-gradient(180deg, #7a1424, #4e0a14);
+  border-bottom: 2px solid #d4a017;
+}
+
+.cal-fab__day {
+  margin-top: 1px;
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.05;
+  color: #8a1222;
+}
+
+.cal-fab__vel {
+  font-size: 0.5625rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #6f2c8f;
+}
+
+/* Tooltip label (pointer devices) */
+.cal-fab__tip {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 10px);
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: #ffe39a;
+  background: #3e144d;
+  border: 1px solid #d4a017;
+  opacity: 0;
+  transform: translate(6px, -50%);
+  pointer-events: none;
+  transition: opacity var(--duration-fast) ease, transform var(--duration-fast) ease;
+}
+
+@media (hover: hover) {
+  .cal-fab:hover .cal-fab__sheet {
+    transform: translateY(-3px) rotate(-2deg);
+    box-shadow:
+      0 0 0 2px #3e144d,
+      0 14px 30px rgba(37, 11, 47, 0.45);
+  }
+
+  .cal-fab:hover .cal-fab__tip {
+    opacity: 1;
+    transform: translate(0, -50%);
+  }
+}
+
+.cal-fab:focus-visible {
+  outline: none;
+}
+
+.cal-fab:focus-visible .cal-fab__sheet {
+  box-shadow:
+    0 0 0 2px #3e144d,
+    0 0 0 5px #f3d27a,
+    0 10px 24px rgba(37, 11, 47, 0.4);
+}
+
+.cal-fab:focus-visible .cal-fab__tip {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+@keyframes cal-fab-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@media (min-width: 768px) {
+  .cal-fab {
+    --cal-fab-w: 68px;
+    right: max(22px, var(--safe-right, 0px));
+    bottom: max(20px, var(--safe-bottom, 0px));
+  }
+
+  .cal-fab__day {
+    font-size: 1.8rem;
+  }
+}
+
+/* Small phones: the audio player's open panel is nearly full width,
+   so the calendar button steps aside while that panel is open. */
+@media (max-width: 479.98px) {
+  body:has(.audio-player.is-expanded) .cal-fab {
+    visibility: hidden;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cal-fab {
+    animation: none;
+  }
+}
+
+@media print {
+  .cal-fab {
+    display: none;
+  }
+}
