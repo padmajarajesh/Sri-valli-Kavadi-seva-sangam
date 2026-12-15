@@ -17,6 +17,13 @@ export const CONTACT_INTRO = {
   heading: 'Get in Touch',
   description:
     'We welcome devotees, families, and well-wishers to connect with Sri Valli Kavadi Seva Sangam. For enquiries, participation, or information about our devotional activities, please reach out to us.',
+  detailsHeading: 'We’d Love to Hear From You',
+  tagline: 'Your presence and support make our seva journey meaningful.',
+  formHeading: 'Send Us a Message',
+  formIntro: 'Have a question or wish to participate in our seva activities? Write to us.',
+  mapHeading: 'Find Us',
+  mapPlaceholder: 'Location details will be updated soon.',
+  blessing: 'May the blessings of Lord Murugan guide us all.',
 };
 
 export const CONTACT_DETAILS = {

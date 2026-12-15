@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Send, CheckCircle2, AlertCircle, Info } from 'lucide-react';
+import { Send, CheckCircle2, AlertCircle, Info, User, Phone, Mail, List, MessageSquareText } from 'lucide-react';
 import { CONTACT_FORM_SUBJECTS } from '../../data/contactData.js';
 import { CONTACT_DEMO_MODE, submitContactMessage } from '../../services/contactService.js';
 
@@ -33,13 +33,16 @@ function validate(values) {
   return errors;
 }
 
-function Field({ id, label, error, children }) {
+function Field({ id, label, icon: Icon, error, children }) {
   return (
     <div className={`contact-form__field${error ? ' has-error' : ''}`}>
-      <label htmlFor={id} className="contact-form__label">
-        {label} <span className="contact-form__required" aria-hidden="true">*</span>
+      <label htmlFor={id} className="visually-hidden">
+        {label} (required)
       </label>
-      {children}
+      <div className="contact-form__control">
+        <Icon className="contact-form__icon" size={18} strokeWidth={1.8} aria-hidden="true" />
+        {children}
+      </div>
       {error && (
         <p id={`${id}-error`} className="contact-form__error">
           <AlertCircle size={14} aria-hidden="true" /> {error}
@@ -108,37 +111,37 @@ export default function ContactForm() {
         <p id="contact-demo-note" className="contact-form__demo">
           <Info size={16} aria-hidden="true" />
           <span>
-            <strong>Demo form.</strong> Online messaging is not connected yet, so messages sent here are not delivered.
+            <strong>Demo form:</strong> online messaging is not connected yet, so messages are not delivered.
             Please reach us on Instagram for now.
           </span>
         </p>
       )}
 
       <div className="contact-form__grid">
-        <Field id="contact-name" label="Full Name" error={shown('name')}>
-          <input id="contact-name" name="name" type="text" autoComplete="name" required
+        <Field id="contact-name" label="Full Name" icon={User} error={shown('name')}>
+          <input id="contact-name" name="name" type="text" autoComplete="name" required placeholder="Full Name *"
             value={values.name} onChange={update} onBlur={blur}
             aria-invalid={Boolean(shown('name'))} aria-describedby={describe('name')} />
         </Field>
 
-        <Field id="contact-mobile" label="Mobile Number" error={shown('mobile')}>
+        <Field id="contact-mobile" label="Mobile Number" icon={Phone} error={shown('mobile')}>
           <input id="contact-mobile" name="mobile" type="tel" inputMode="tel" autoComplete="tel" required
-            placeholder="98765 43210"
+            placeholder="Mobile Number *"
             value={values.mobile} onChange={update} onBlur={blur}
             aria-invalid={Boolean(shown('mobile'))} aria-describedby={describe('mobile')} />
         </Field>
 
-        <Field id="contact-email" label="Email Address" error={shown('email')}>
-          <input id="contact-email" name="email" type="email" autoComplete="email" required
+        <Field id="contact-email" label="Email Address" icon={Mail} error={shown('email')}>
+          <input id="contact-email" name="email" type="email" autoComplete="email" required placeholder="Email Address *"
             value={values.email} onChange={update} onBlur={blur}
             aria-invalid={Boolean(shown('email'))} aria-describedby={describe('email')} />
         </Field>
 
-        <Field id="contact-subject" label="Subject" error={shown('subject')}>
-          <select id="contact-subject" name="subject" required
+        <Field id="contact-subject" label="Subject" icon={List} error={shown('subject')}>
+          <select id="contact-subject" name="subject" required className={values.subject ? '' : 'is-empty'}
             value={values.subject} onChange={update} onBlur={blur}
             aria-invalid={Boolean(shown('subject'))} aria-describedby={describe('subject')}>
-            <option value="" disabled>Choose a subject</option>
+            <option value="" disabled>Subject *</option>
             {CONTACT_FORM_SUBJECTS.map((subject) => (
               <option key={subject} value={subject}>{subject}</option>
             ))}
@@ -146,8 +149,8 @@ export default function ContactForm() {
         </Field>
 
         <div className="contact-form__wide">
-          <Field id="contact-message" label="Message" error={shown('message')}>
-            <textarea id="contact-message" name="message" rows={5} required
+          <Field id="contact-message" label="Message" icon={MessageSquareText} error={shown('message')}>
+            <textarea id="contact-message" name="message" rows={3} required placeholder="Message *"
               value={values.message} onChange={update} onBlur={blur}
               aria-invalid={Boolean(shown('message'))} aria-describedby={describe('message')} />
           </Field>

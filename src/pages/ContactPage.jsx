@@ -1,12 +1,13 @@
-import { Phone, Mail, MapPin, ExternalLink, MessageSquareHeart } from 'lucide-react';
-import SectionHeading from '../components/SectionHeading.jsx';
+import { Phone, Mail, MapPin, ExternalLink } from 'lucide-react';
 import Reveal from '../components/Reveal.jsx';
 import ContactCard from '../components/contact/ContactCard.jsx';
 import ContactForm from '../components/contact/ContactForm.jsx';
+import { RibbonHeading } from '../components/contact/Ornaments.jsx';
 import InstagramIcon from '../components/icons/InstagramIcon.jsx';
 import { SANGAM_NAME } from '../data/siteContent.js';
 import { CONTACT_INTRO, CONTACT_DETAILS, CONTACT_MAP } from '../data/contactData.js';
-import velIcon from '../assets/icons/vel-icon.png';
+import lampsArt from '../assets/images/contact/lamps.webp';
+import cornerLotusArt from '../assets/images/contact/corner-lotus.webp';
 import './ContactPage.css';
 
 function LocationMap() {
@@ -23,13 +24,13 @@ function LocationMap() {
       </div>
     );
   }
+  // Decorative stand-in: an abstract street pattern, not a real place.
   return (
-    <div className="contact-map__placeholder" role="img" aria-label="Map: location to be added">
+    <div className="contact-map__placeholder">
       <span className="contact-map__pin" aria-hidden="true">
-        <MapPin size={34} strokeWidth={1.5} />
+        <MapPin size={34} strokeWidth={1.6} fill="#6f2c8f" color="#f6dc8f" />
       </span>
-      <p className="contact-map__placeholder-title">Location to be added</p>
-      <p className="contact-map__placeholder-note">The Sangam&rsquo;s map will appear here once the address is confirmed.</p>
+      <p className="contact-map__pill">{CONTACT_INTRO.mapPlaceholder}</p>
     </div>
   );
 }
@@ -38,17 +39,20 @@ export default function ContactPage() {
   const { phone, email, address, instagram } = CONTACT_DETAILS;
 
   return (
-    <main className="contact-page">
-      {/* Section 1: introduction + contact methods */}
-      <section className="contact-intro section section--cream" aria-labelledby="contact-title">
-        <img src={velIcon} alt="" className="contact-intro__vel" aria-hidden="true" />
-        <div className="container">
-          <Reveal>
-            <SectionHeading id="contact-title" as="h1" kicker={CONTACT_INTRO.kicker} title={CONTACT_INTRO.heading} />
-            <p className="contact-intro__text">{CONTACT_INTRO.description}</p>
-          </Reveal>
+    <main className="contact-page" aria-labelledby="contact-title">
+      {/* Decorations (from the supplied design): hanging lamps and lotus corners */}
+      <div className="contact-page__decor" aria-hidden="true">
+        <img src={lampsArt} alt="" className="contact-decor contact-decor--lamps-left" />
+        <img src={lampsArt} alt="" className="contact-decor contact-decor--lamps-right" />
+      </div>
 
-          <h2 className="visually-hidden">Ways to reach us</h2>
+      {/* Page title for screen readers and search engines (no visible intro text) */}
+      <h1 id="contact-title" className="visually-hidden">Contact Us: {SANGAM_NAME}</h1>
+
+      {/* ---------- Details + form ---------- */}
+      <div className="contact-main container">
+        <section className="contact-details" aria-labelledby="contact-details-title">
+          <RibbonHeading id="contact-details-title">{CONTACT_INTRO.detailsHeading}</RibbonHeading>
           <ul className="contact-cards">
             <ContactCard icon={Phone} title="Phone" available={Boolean(phone)} delay={0}>
               {phone && <a href={`tel:${phone.tel}`}>{phone.display}</a>}
@@ -72,42 +76,50 @@ export default function ContactPage() {
               {instagram && (
                 <a href={instagram.url} target="_blank" rel="noopener noreferrer">
                   {instagram.handle}
-                  <ExternalLink size={14} aria-hidden="true" />
+                  <ExternalLink size={15} aria-hidden="true" />
                   <span className="visually-hidden"> (opens in a new tab)</span>
                 </a>
               )}
             </ContactCard>
           </ul>
-        </div>
+          <p className="contact-tagline">
+            <span aria-hidden="true" className="contact-tagline__rule" />
+            {CONTACT_INTRO.tagline}
+            <span aria-hidden="true" className="contact-tagline__rule" />
+          </p>
+        </section>
+
+        <Reveal as="section" className="contact-panel" aria-labelledby="contact-form-title">
+          <RibbonHeading id="contact-form-title" className="contact-panel__ribbon">{CONTACT_INTRO.formHeading}</RibbonHeading>
+          <p className="contact-panel__intro">{CONTACT_INTRO.formIntro}</p>
+          <ContactForm />
+        </Reveal>
+      </div>
+
+      {/* ---------- Location ---------- */}
+      <section className="contact-map container" aria-labelledby="contact-map-title">
+        <Reveal className="contact-map__box">
+          <RibbonHeading id="contact-map-title" className="contact-map__ribbon">{CONTACT_INTRO.mapHeading}</RibbonHeading>
+          <LocationMap />
+        </Reveal>
+        {CONTACT_MAP?.link && (
+          <a className="btn btn--outline contact-map__link" href={CONTACT_MAP.link} target="_blank" rel="noopener noreferrer">
+            <ExternalLink size={16} aria-hidden="true" /> Open in Google Maps
+            <span className="visually-hidden"> (opens in a new tab)</span>
+          </a>
+        )}
       </section>
 
-      {/* Section 2: message form + location */}
-      <section className="contact-connect section section--sandal" aria-labelledby="contact-form-title">
-        <div className="container contact-connect__layout">
-          <Reveal className="contact-panel contact-panel--form">
-            <div className="contact-panel__head">
-              <MessageSquareHeart size={22} strokeWidth={1.6} aria-hidden="true" />
-              <h2 id="contact-form-title" className="contact-panel__title">Send Us a Message</h2>
-            </div>
-            <p className="contact-panel__note">Fields marked <span aria-hidden="true">*</span><span className="visually-hidden">with an asterisk</span> are required.</p>
-            <ContactForm />
-          </Reveal>
-
-          <Reveal className="contact-panel contact-panel--map" aria-labelledby="contact-map-title">
-            <div className="contact-panel__head">
-              <MapPin size={22} strokeWidth={1.6} aria-hidden="true" />
-              <h2 id="contact-map-title" className="contact-panel__title">Our Location</h2>
-            </div>
-            <LocationMap />
-            {CONTACT_MAP?.link && (
-              <a className="btn btn--outline contact-map__link" href={CONTACT_MAP.link} target="_blank" rel="noopener noreferrer">
-                <ExternalLink size={16} aria-hidden="true" /> Open in Google Maps
-                <span className="visually-hidden"> (opens in a new tab)</span>
-              </a>
-            )}
-          </Reveal>
-        </div>
-      </section>
+      {/* ---------- Blessing ---------- */}
+      <footer className="contact-blessing">
+        <img src={cornerLotusArt} alt="" aria-hidden="true" className="contact-decor contact-decor--corner-left" />
+        <img src={cornerLotusArt} alt="" aria-hidden="true" className="contact-decor contact-decor--corner-right" />
+        <p className="contact-blessing__text">
+          <i aria-hidden="true" />
+          {CONTACT_INTRO.blessing}
+          <i aria-hidden="true" />
+        </p>
+      </footer>
     </main>
   );
 }
